@@ -46,14 +46,9 @@ template("flatbuffers_library") {
         include_dirs = [ target_gen_dir ]
     }
 
-    source_set(target_name) {
-        public_deps = [ "//contrib/libs/flatbuffers" ]
-
-        deps = []
-        deps += [ ":$_gen_target" ]
-
-        sources = get_target_outputs(":$_gen_target")
-
+    group(target_name) {
+        # Consumers include the generated headers while compiling.
+        public_deps = [ ":$_gen_target", "//contrib/libs/flatbuffers" ]
         public_configs = [ ":public_config" ]
     }
 }
