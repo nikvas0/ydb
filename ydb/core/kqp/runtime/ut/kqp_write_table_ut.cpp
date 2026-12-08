@@ -148,6 +148,17 @@ IShardedWriteController::TMessageMetadata MetadataWithCookie(const ui64 cookie) 
 } // namespace
 
 Y_UNIT_TEST_SUITE(KqpWriteTable) {
+    Y_UNIT_TEST(DefaultMapKeepsInputPositionsWithoutALookupMatch) {
+        const TVector<NKikimrKqp::TKqpColumnMetadataProto> input{
+            MakeColumn("key", 1, NScheme::NTypeIds::Uint64),
+            MakeColumn("d", 2, NScheme::NTypeIds::Uint64),
+            MakeColumn("p", 3, NScheme::NTypeIds::Uint64),
+        };
+        const TVector<NKikimrKqp::TKqpColumnMetadataProto> lookup{input[2], input[1]};
+        UNIT_ASSERT_VALUES_EQUAL(BuildDefaultMap({"key"}, input, lookup), (std::vector<ui32>{0, 0, 0}));
+        UNIT_ASSERT_VALUES_EQUAL(BuildDefaultMap({"d"}, input, lookup), (std::vector<ui32>{0, 4, 0}));
+    }
+
     Y_UNIT_TEST_F(ReroutePreservesOversizedRow, TAncestorsControllerFixture) {
         const TString value(9 * 1024 * 1024, 'x');
         for (const bool enableWriteSeqNum : {false, true}) {
