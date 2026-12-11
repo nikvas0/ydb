@@ -58,6 +58,7 @@ library("runtime") {
     "//ydb/core/scheme/protos",
     # "//ydb/core/sys_view/scan_factory",  # peerdir only
     # "//ydb/core/tx",
+    "//ydb/core/tx/data_events/common",
     "//ydb/core/tx/datashard:range_ops",
     "//ydb/core/tx/datashard:read_events",  # peerdir only
     # "//ydb/core/tx/locks",

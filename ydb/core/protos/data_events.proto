@@ -162,6 +162,11 @@ message TEvWrite {
     // truncate, so that transaction is not aborted by its own statement. Note this is unrelated
     // to LockTxId above, which would instead make the operation's own effects uncommitted.
     repeated uint64 PreserveLockTxIds = 14;
+
+    // Identifies the logical commit across attempts. Zero disables commit retries.
+    optional uint64 CommitId = 15;
+    // A previous attempt for this CommitId may have committed.
+    optional bool MayHaveCommittedBefore = 16;
 }
 
 message TEvWriteResult {
@@ -180,6 +185,10 @@ message TEvWriteResult {
         STATUS_WRONG_SHARD_STATE = 11;
         STATUS_CONSTRAINT_VIOLATION = 12;
         STATUS_DISK_GROUP_OUT_OF_SPACE = 13;
+        // This origin aborted the attempt. KQP can consider a retry after collecting the outcomes.
+        STATUS_ABORTED_NOT_FATAL = 14;
+        // The shard cannot establish the outcome of the logical commit.
+        STATUS_UNDETERMINED = 15;
     }
 
     // Status
