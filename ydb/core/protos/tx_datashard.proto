@@ -3090,6 +3090,8 @@ message TTxVolatileDetails {
     // optimistic volatile execution for compatibility with shards which don't
     // support readset flags.
     optional bool DisableExpectations = 10;
+
+    optional uint64 CommitId = 11;
 }
 
 // Sent by datashard when some overload reason stopped being relevant
